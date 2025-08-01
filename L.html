@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arya dan L</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #0a0a0a 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 0;
+            position: relative;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.05) 0%, transparent 70%);
+        }
+
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" font-size="80" fill="rgba(255,255,255,0.02)">L</text></svg>');
+            background-size: 200px;
+            background-repeat: no-repeat;
+            background-position: center;
+            z-index: -1;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 300;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255,255,255,0.3);
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #888;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .profile-section {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            margin: 60px 0;
+            align-items: start;
+        }
+
+        .profile-image {
+            position: relative;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .image-frame {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(45deg, #333, #555);
+            border: 3px solid #666;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            color: #999;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            filter: contrast(1.1) brightness(1.05);
+        }
+
+        .image-frame:hover {
+            transform: scale(1.02);
+        }
+
+        .profile-info {
+            background: rgba(255,255,255,0.05);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .info-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 8px;
+            border-left: 4px solid #4a9eff;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #4a9eff;
+            display: inline-block;
+            width: 120px;
+        }
+
+        .section {
+            margin: 80px 0;
+            padding: 40px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #4a9eff;
+            text-align: center;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #4a9eff, transparent);
+        }
+
+        .abilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .ability-card {
+            background: linear-gradient(135deg, rgba(74,158,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(74,158,255,0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ability-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .ability-card:hover::before {
+            left: 100%;
+        }
+
+        .ability-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(74,158,255,0.2);
+        }
+
+        .ability-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #4a9eff;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ability-icon {
+            font-size: 1.5rem;
+        }
+
+        .quote-section {
+            text-align: center;
+            font-size: 1.4rem;
+            font-style: italic;
+            color: #ccc;
+            margin: 60px 0;
+            padding: 40px;
+            background: radial-gradient(circle, rgba(74,158,255,0.1) 0%, transparent 70%);
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .quote-section::before,
+        .quote-section::after {
+            content: '"';
+            font-size: 4rem;
+            color: #4a9eff;
+            position: absolute;
+            top: 10px;
+        }
+
+        .quote-section::before {
+            left: 20px;
+        }
+
+        .quote-section::after {
+            right: 20px;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #4a9eff;
+            display: block;
+        }
+
+        .stat-label {
+            color: #999;
+            margin-top: 10px;
+        }
+
+        .timeline {
+            position: relative;
+            margin: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, #4a9eff, rgba(74,158,255,0.3));
+        }
+
+        .timeline-item {
+            margin: 40px 0;
+            position: relative;
+            padding: 30px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            margin-left: 60px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -45px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 15px;
+            height: 15px;
+            background: #4a9eff;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(74,158,255,0.5);
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 0;
+            margin-top: 80px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.3);
+        }
+
+        .creator-credit {
+            font-size: 1.2rem;
+            color: #4a9eff;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .profile-section {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .abilities-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline-item {
+                margin-left: 30px;
+            }
+            
+            .timeline-item::before {
+                left: -20px;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-bg"></div>
+            <h1>L LAWLIET</h1>
+            <div class="subtitle">Detektif Terhebat di Dunia</div>
+        </header>
+
+        <div class="profile-section">
+            <div class="profile-image">
+                <div class="image-frame">
+                    <img src="LL.png" 
+                         alt="L Lawliet - Death Note" 
+                         class="profile-img"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; flex-direction: column; font-size: 1.2rem; color: #4a9eff; text-align: center;">
+                        <div style="font-size: 4rem; margin-bottom: 20px;">🕵️</div>
+                        <div>L Lawliet</div>
+                        <div style="font-size: 1rem; margin-top: 10px; color: #888;">World's Greatest Detective</div>
+                    </div>
+                </div>
+            </div>
+            <div class="profile-info">
+                <div class="info-item">
+                    <span class="info-label">Nama Asli:</span> L Lawliet
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Alias:</span> L, Ryuzaki, Hideki Ryuga
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Profesi:</span> Detektif Konsultan Dunia
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Usia:</span> 24-25 tahun
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Tinggi:</span> 179 cm
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Berat:</span> 50 kg
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Golongan Darah:</span> A
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Tanggal Lahir:</span> 31 Oktober 1979
+                </div>
+            </div>
+        </div>
+
+        <div class="quote-section">
+            Justice will prevail, no matter what
+        </div>
+
+        <div class="section">
+            <h2>Tentang L Lawliet</h2>
+            <p style="font-size: 1.1rem; text-align: justify; margin-bottom: 20px;">
+                L Lawliet adalah karakter yang paling memikat dan brilian dari serial Death Note. Sebagai detektif terhebat di dunia, L memiliki reputasi yang tak tertandingi dalam memecahkan kasus-kasus yang dianggap mustahil oleh penegak hukum lainnya. Dengan kemampuan analisis yang luar biasa dan intuisi yang tajam, L mampu mengungkap kebenaran di balik misteri yang paling rumit sekalipun.
+            </p>
+            <p style="font-size: 1.1rem; text-align: justify; margin-bottom: 20px;">
+                Keunikan L terletak pada pendekatan investigasinya yang tidak konvensional. Dia tidak pernah menunjukkan wajahnya di depan publik dan selalu berkomunikasi melalui komputer dengan suara yang diubah. Gaya hidupnya yang eksentrik, seperti cara duduknya yang khas, kebiasaan makan makanan manis, dan postur tubuhnya yang membungkuk, menjadi ciri khas yang membuatnya mudah dikenali.
+            </p>
+            <p style="font-size: 1.1rem; text-align: justify;">
+                Dalam menghadapi kasus Kira, L menunjukkan kemampuan deduktif yang fenomenal. Dia mampu menyimpulkan lokasi geografis Kira, pola pembunuhan, dan bahkan identitas suspects utama hanya dari analisis data statistik dan pola perilaku. Keberanian L dalam mengambil risiko dan kemampuannya untuk berpikir seperti penjahat membuatnya menjadi lawan yang tangguh bagi Light Yagami.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Kelebihan & Kemampuan Luar Biasa</h2>
+            <div class="abilities-grid">
+                <div class="ability-card">
+                    <div class="ability-title">
+                        <span class="ability-icon">🧠</span>
+                        Kecerdasan Genius
+                    </div>
+                    <p>L memiliki IQ yang sangat tinggi dan kemampuan analisis yang luar biasa. Dia dapat memproses informasi kompleks dengan cepat dan membuat koneksi yang tidak terlihat oleh orang lain. Kemampuan logika dan deduksinya memungkinkan dia memecahkan kasus yang bahkan dianggap mustahil.</p>
+                </div>
+                
+                <div class="ability-card">
+                    <div class="ability-title">
+                        <span class="ability-icon">🔍</span>
+                        Kemampuan Deduktif
+                    </div>
+                    <p>L dapat menarik kesimpulan akurat dari petunjuk-petunjuk kecil yang diabaikan orang lain. Kemampuan observasinya yang tajam memungkinkan dia melihat pola dan detail yang tersembunyi, membuat deduksi yang tepat sasaran dalam setiap investigasi.</p>
+                </div>
+
+                <div class="ability-card">
+                    <div class="ability-title">
+                        <span class="ability-icon">🎯</span>
+                        Intuisi Tajam
+                    </div>
+                    <p>Selain logika, L juga memiliki intuisi yang sangat kuat. Dia dapat merasakan ketika seseorang berbohong atau menyembunyikan sesuatu. Intuisinya sering kali membimbingnya ke arah yang benar bahkan ketika bukti fisik belum lengkap.</p>
+                </div>
+
+                <div class="ability-card">
+                    <div class="ability-title">
+                        <span class="ability-icon">🎭</span>
+                        Master Manipulasi
+                    </div>
+                    <p>L ahli dalam manipulasi psikologis dan dapat membaca karakter orang dengan akurat. Dia tahu bagaimana memancing reaksi dari suspects dan menggunakan kelemahan psikologis mereka untuk mengungkap kebenaran.</p>
+                </div>
+
+                <div class="ability-card">
+                    <div class="ability-title">
+                        <span class="ability-icon">💻</span>
+                        Teknologi & Surveillance
+                    </div>
+                    <p>L adalah master dalam teknologi surveillance dan forensik digital. Dia dapat melacak aktivitas online, menganalisis data komunikasi, dan menggunakan teknologi canggih untuk mengumpulkan bukti yang diperlukan dalam investigasinya.</p>
+                </div>
+
+                <div class="ability-card">
+                    <div class="ability-title">
+                        <span class="ability-icon">🏃</span>
+                        Ketahanan Mental & Fisik
+                    </div>
+                    <p>Meskipun terlihat kurus, L memiliki ketahanan fisik yang mengejutkan. Dia dapat bekerja tanpa tidur selama berhari-hari dan tetap fokus. Ketahanan mentalnya juga luar biasa, mampu menahan tekanan psikologis yang sangat besar.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Statistik Kemampuan</h2>
+            <div class="stats-container">
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Tingkat Keberhasilan Kasus</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">8</span>
+                    <span class="stat-label">Kemampuan Deduktif (dari 10)</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">9</span>
+                    <span class="stat-label">Kecerdasan Logika (dari 10)</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">7</span>
+                    <span class="stat-label">Kemampuan Sosial (dari 10)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Pencapaian Legendaris</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3 style="color: #4a9eff; margin-bottom: 15px;">Kasus Los Angeles BB Murder Cases</h3>
+                    <p>L berhasil memecahkan serangkaian pembunuhan kompleks yang melibatkan Beyond Birthday, menunjukkan kemampuan deduktifnya yang luar biasa dalam menghadapi lawan yang memiliki Shinigami Eyes.</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <h3 style="color: #4a9eff; margin-bottom: 15px;">Investigasi Kasus Kira</h3>
+                    <p>Pencapaian terbesar L adalah mengidentifikasi Light Yagami sebagai suspect utama Kira dan hampir berhasil membuktikan identitasnya. Strategi dan dedukasinya dalam kasus ini menunjukkan kejeniusan yang tak tertandingi.</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <h3 style="color: #4a9eff; margin-bottom: 15px;">Pembentukan Task Force Anti-Kira</h3>
+                    <p>L berhasil mengorganisir dan memimpin task force internasional untuk menangkap Kira, menunjukkan kemampuan kepemimpinan dan koordinasi dalam skala global.</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <h3 style="color: #4a9eff; margin-bottom: 15px;">Legacy sebagai Detektif Terhebat</h3>
+                    <p>Meskipun meninggal dalam pertarungan melawan Kira, warisan L sebagai detektif terhebat tetap hidup dan menginspirasi generasi detektif selanjutnya seperti Near dan Mello.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="quote-section">
+            There's nothing like sweet cake to make you feel that your life is still worth living
+        </div>
+
+        <div class="section">
+            <h2>Mengapa L Lawliet Menginspirasi</h2>
+            <p style="font-size: 1.1rem; text-align: justify; margin-bottom: 20px;">
+                L Lawliet adalah sosok yang menginspirasi karena dedikasi totalnya terhadap keadilan. Dia tidak pernah mundur dari tantangan, tidak peduli seberapa berbahaya atau kompleks kasusnya. Kemampuannya untuk tetap objektif dan rasional dalam situasi yang penuh tekanan menunjukkan karakter yang luar biasa kuat.
+            </p>
+            <p style="font-size: 1.1rem; text-align: justify; margin-bottom: 20px;">
+                Keunikan dan eksentrisitas L mengajarkan kita bahwa menjadi berbeda bukanlah hal yang buruk. Cara hidupnya yang tidak konvensional justru menjadi kekuatannya. Dia membuktikan bahwa kejeniusan sejati tidak selalu harus mengikuti norma-norma sosial yang ada.
+            </p>
+            <p style="font-size: 1.1rem; text-align: justify;">
+                Yang paling menginspirasi dari L adalah pengorbanannya demi keadilan. Dia rela mempertaruhkan hidupnya untuk mengungkap kebenaran dan melindungi orang-orang yang tidak bersalah. Dedikasi dan integritas moral L menjadikannya bukan hanya detektif yang brilian, tetapi juga pahlawan sejati.
+            </p>
+        </div>
+
+        <footer>
+            <div class="creator-credit">
+                Dibuat oleh: ARYA
+            </div>
+            <p style="margin-top: 10px; color: #666;">
+                Dengan kekaguman mendalam terhadap L Lawliet - Detective yang mengajarkan bahwa keadilan selalu menemukan jalannya
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
